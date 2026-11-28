@@ -1,0 +1,337 @@
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.req {
+  color: var(--primary);
+  margin-left: 2px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(110, 155, 150, 0.22);
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+fieldset.field {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.radio-group label:hover { border-color: var(--primary); }
+
+.radio-group input { accent-color: var(--primary); }
+
+.radio-group label:has(input:checked) {
+  border-color: var(--primary);
+  background: rgba(29, 78, 75, 0.08);
+}
+
+.form-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+@media (max-width: 700px) {
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-form { padding: 1.25rem; }
+}
+
+/* Na tamnoj temi zvezdica i aktivni radio u tirkiznoj boji, zbog kontrasta */
+[data-theme="dark"] .req { color: var(--accent); }
+[data-theme="dark"] .radio-group input { accent-color: var(--accent); }
+[data-theme="dark"] .radio-group label:has(input:checked),
+[data-theme="dark"] .radio-group label:hover { border-color: var(--accent); }
+
+/* ---------- Live validacija (js/forma.js) ---------- */
+.field-error {
+  display: block;
+  min-height: 1.25rem; /* rezervisan prostor, da forma ne skace kada se greska pojavi */
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: #b3261e;
+}
+
+[data-theme="dark"] .field-error { color: #f2b8b5; }
+
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea {
+  border-color: #b3261e;
+}
+
+.field.is-valid input,
+.field.is-valid select,
+.field.is-valid textarea {
+  border-color: var(--accent);
+}
+
+.field.is-invalid .radio-group label { border-color: #b3261e; }
+
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.char-count {
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.char-count.is-near { color: #b3261e; }
+
+/* Kada JS radi, hint ispod telefona menja poruka o gresci */
+.field-hint + .field-error:empty { display: none; }
+
+.opt {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Kalendar za termin (js/termin.js) ---------- */
+.cal {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 0.9rem;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.cal-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.cal-nav {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.cal-nav:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.cal-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-weekdays span {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 0.3rem;
+}
+
+.cal-nojs {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
+}
+
+.cal-day:hover:not(:disabled) {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.cal-day:disabled {
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cal-day.is-today { border-color: var(--accent); font-weight: 700; }
+
+.cal-day.is-selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-dark);
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.slot {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  animation: slot-in 0.35s ease both;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.slot:hover { border-color: var(--primary); }
+
+.slot.is-selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-dark);
+}
+
+/* termini se pojavljuju jedan za drugim */
+.slot:nth-child(2) { animation-delay: 0.03s; }
+.slot:nth-child(3) { animation-delay: 0.06s; }
+.slot:nth-child(4) { animation-delay: 0.09s; }
+.slot:nth-child(5) { animation-delay: 0.12s; }
+.slot:nth-child(6) { animation-delay: 0.15s; }
+.slot:nth-child(7) { animation-delay: 0.18s; }
+.slot:nth-child(8) { animation-delay: 0.21s; }
+.slot:nth-child(9) { animation-delay: 0.24s; }
+
+@keyframes slot-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.slots-empty {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.termin-izabran {
+  margin: 0.75rem 0 0;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+[data-theme="dark"] .termin-izabran { color: var(--accent); }
+[data-theme="dark"] .cal-day.is-today { border-color: var(--accent); }
+
+/* ---------- Dopune: kompaktniji kalendar i razmaci ---------- */
+.cal { max-width: 400px; }
+
+.cal-day {
+  aspect-ratio: auto;
+  height: 42px;
+}
+
+.contact-form .field { margin-bottom: 0.55rem; }
+.contact-form .termin { margin-bottom: 1.25rem; }
+.field-error { min-height: 1.15rem; font-size: 0.82rem; }
+
+[data-theme="dark"] .field.is-invalid input,
+[data-theme="dark"] .field.is-invalid select,
+[data-theme="dark"] .field.is-invalid textarea,
+[data-theme="dark"] .field.is-invalid .radio-group label { border-color: #e57373; }
+
+@media (max-width: 700px) {
+  .cal { max-width: none; }
+  .cal-day { height: 38px; }
+}
